@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuldeep | Software Engineer</title>
+    <meta name="description" content="Kuldeep: final-year B.Tech ECE student at IIT Roorkee, incoming Software Engineer at IBM and former Engineering Intern at ThoughtSpot.">
+    <meta property="og:title" content="Kuldeep | Software Engineer">
+    <meta property="og:description" content="Final-year IIT Roorkee student, incoming Software Engineer at IBM, former Engineering Intern at ThoughtSpot.">
+    <meta property="og:image" content="https://kuldeep-iitr.github.io/profile.jpg">
+    <meta property="og:url" content="https://kuldeep-iitr.github.io/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #047857;
+            --primary-soft: #ecfdf5;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --heading: #0f172a;
+            --text: #334155;
+            --muted: #64748b;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--primary-dark); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        /* Nav */
+        nav {
+            position: sticky; top: 0; z-index: 20;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-inner {
+            max-width: 960px; margin: 0 auto; padding: 0 1.5rem;
+            height: 60px; display: flex; align-items: center; justify-content: space-between;
+        }
+        .nav-name { font-weight: 700; color: var(--heading); font-size: 1.1rem; }
+        .nav-name:hover { text-decoration: none; }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+        .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 500; }
+        .nav-links a:hover { color: var(--heading); text-decoration: none; }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, #ffffff 0%, var(--primary-soft) 100%);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+            padding: 3.5rem 1rem 3rem;
+        }
+        .profile-img {
+            width: 150px; height: 150px; border-radius: 50%;
+            object-fit: cover; border: 4px solid var(--primary);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            margin-bottom: 1rem;
+        }
+        header h1 { margin: 0; font-size: 2.6rem; color: var(--heading); letter-spacing: -0.5px; font-weight: 700; }
+        .headline { margin: .4rem 0 1.1rem; color: var(--muted); font-size: 1.08rem; }
+        .roles { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.6rem; }
+        .role {
+            display: inline-flex; align-items: center; gap: .45rem;
+            padding: .4rem .95rem; border-radius: 999px;
+            background: #fff; border: 1px solid var(--border);
+            font-size: .9rem; font-weight: 500; color: var(--heading);
+        }
+        .role i { color: var(--primary); }
+        .role.next { border-color: #a7f3d0; background: var(--primary-soft); color: var(--primary-dark); font-weight: 600; }
+        .social-links { display: flex; justify-content: center; flex-wrap: wrap; gap: .7rem; }
+        .social-btn {
+            display: inline-flex; align-items: center; gap: .5rem;
+            padding: .55rem 1.1rem; border-radius: 8px;
+            background: #fff; color: var(--text); border: 1px solid #cbd5e1;
+            font-weight: 600; font-size: .92rem;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
+        }
+        .social-btn:hover { background: var(--heading); color: #fff; border-color: var(--heading); text-decoration: none; }
+
+        /* Layout */
+        .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+        section { padding-top: 2.5rem; }
+        .section-title {
+            display: inline-flex; align-items: center; gap: .6rem;
+            font-size: 1.6rem; color: var(--heading); font-weight: 700;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 6px; margin: 0 0 1.4rem;
+        }
+        .section-title i { color: var(--primary); font-size: 1.3rem; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 1.8rem 2rem;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08); }
+        .card.plain { border-left-width: 1px; }
+        .card p { margin: 0 0 .9rem; font-size: 1.02rem; }
+        .card p:last-child { margin-bottom: 0; }
+        .highlight { color: var(--heading); font-weight: 600; }
+
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+        .stat { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; text-align: center; }
+        .stat .num { font-size: 1.55rem; font-weight: 700; color: var(--heading); }
+        .stat .label { font-size: .85rem; color: var(--muted); line-height: 1.4; }
+
+        /* Entries (experience / projects) */
+        .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; }
+        .entry-title { margin: 0; font-size: 1.3rem; color: var(--heading); font-weight: 700; }
+        .entry-date { font-size: .92rem; color: var(--muted); white-space: nowrap; }
+        .entry-org { color: var(--primary-dark); font-weight: 600; margin-top: .1rem; }
+        .entry-desc { color: var(--muted); margin: .5rem 0 0 !important; }
+        .tech-stack {
+            font-size: .8rem; color: var(--primary-dark); font-weight: 600;
+            text-transform: uppercase; letter-spacing: .5px; margin: .8rem 0 0;
+        }
+        .tag-new {
+            display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .5px; text-transform: uppercase;
+            background: var(--primary-soft); color: var(--primary-dark); border: 1px solid #a7f3d0;
+            padding: .1rem .5rem; border-radius: 6px; margin-left: .5rem; vertical-align: middle;
+        }
+        ul.custom-list { padding-left: 1.2rem; margin: 1rem 0 0; }
+        ul.custom-list li { margin-bottom: .6rem; font-size: 1.02rem; }
+        ul.custom-list li:last-child { margin-bottom: 0; }
+        ul.custom-list li::marker { color: var(--primary); }
+        .project-links { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 1rem; font-weight: 600; font-size: .95rem; }
+        .project-links i { margin-right: .3rem; }
+
+        /* Skills */
+        .skill-row { display: grid; grid-template-columns: 170px 1fr; gap: 1rem; align-items: start; padding: .8rem 0; border-bottom: 1px solid #f1f5f9; }
+        .skill-row:first-child { padding-top: 0; }
+        .skill-row:last-child { border-bottom: 0; padding-bottom: 0; }
+        .skill-row h4 { margin: .35rem 0 0; font-size: .95rem; color: var(--heading); }
+        .skills-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+        .skills-list li {
+            background: #f1f5f9; color: var(--text); border: 1px solid var(--border);
+            padding: .35rem .85rem; border-radius: 8px; font-size: .9rem; font-weight: 500;
+            transition: background .2s ease, color .2s ease, border-color .2s ease;
+        }
+        .skills-list li:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* Education */
+        .edu-item { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid #f1f5f9; }
+        .edu-item:first-child { padding-top: 0; }
+        .edu-item:last-child { border-bottom: 0; padding-bottom: 0; }
+        .edu-item h4 { margin: 0; color: var(--heading); font-size: 1.05rem; }
+        .edu-item p { margin: 0 !important; color: var(--muted); font-size: .95rem !important; }
+        .edu-score { font-weight: 700; color: var(--heading); white-space: nowrap; }
+
+        /* Contact */
+        .contact { text-align: center; }
+        .contact p { color: var(--muted); }
+        .contact .social-links { margin-top: 1.2rem; }
+
+        footer { text-align: center; padding: 1.8rem 1rem; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); background: #fff; }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            header h1 { font-size: 2.1rem; }
+            .stats { grid-template-columns: repeat(2, 1fr); }
+            .card { padding: 1.4rem; }
+            .skill-row { grid-template-columns: 1fr; gap: .5rem; }
+            .edu-item { flex-direction: column; align-items: flex-start; gap: .2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-name">Kuldeep</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <img src="profile.jpg" alt="Kuldeep" class="profile-img" width="150" height="150">
+        <h1>Kuldeep</h1>
+        <p class="headline">B.Tech. Electronics &amp; Communication Engineering (Final Year), IIT Roorkee</p>
+        <div class="roles">
+            <span class="role next"><i class="fa-solid fa-briefcase"></i> Incoming Software Engineer @ IBM</span>
+            <span class="role"><i class="fa-solid fa-building"></i> Ex-Engineering Intern @ ThoughtSpot</span>
+        </div>
+        <div class="social-links">
+            <a href="https://github.com/Kuldeep-IITR" target="_blank" rel="noopener" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+            <a href="https://www.linkedin.com/in/kuldeep-verma-909270288/" target="_blank" rel="noopener" class="social-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+            <a href="https://codeforces.com/profile/Kuldeep8529" target="_blank" rel="noopener" class="social-btn"><i class="fa-solid fa-chart-simple"></i> Codeforces</a>
+            <a href="mailto:kuldeep1@ece.iitr.ac.in" class="social-btn"><i class="fa-solid fa-envelope"></i> Email</a>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="stats">
+            <div class="stat"><div class="num">8.654</div><div class="label">CGPA, IIT Roorkee</div></div>
+            <div class="stat"><div class="num">1614</div><div class="label">Codeforces peak (Expert)</div></div>
+            <div class="stat"><div class="num">4th / 23</div><div class="label">Inter-IIT Tech Meet 13.0</div></div>
+            <div class="stat"><div class="num">1st &times; 2</div><div class="label">Shristi 2025 &amp; 2026</div></div>
+        </div>
+
+        <!-- About -->
+        <section id="about">
+            <h2 class="section-title"><i class="fa-solid fa-user"></i> About Me</h2>
+            <div class="card">
+                <p>I am a final-year <span class="highlight">B.Tech. student in Electronics &amp; Communication Engineering</span> at the <span class="highlight">Indian Institute of Technology, Roorkee</span>, with a CGPA of <span class="highlight">8.654</span>. After graduation I will be joining <span class="highlight">IBM</span> full-time in a software engineering role.</p>
+                <p>I most enjoy building features end to end. As an <span class="highlight">Engineering Intern at ThoughtSpot</span>, I built a flexible indexing scheduler across React, Go, ZooKeeper and a C++ indexing engine. Outside of work I build AI agents on the Model Context Protocol, developer tools, and robots at MaRS.</p>
+                <p>I am a <span class="highlight">Codeforces Expert</span> (peak rating 1614), the <span class="highlight">Technical Lead of the Models and Robotics Section (MaRS)</span>, and I served as <span class="highlight">Mess Secretary of Vivekananda Bhawan</span>.</p>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Experience</h2>
+
+            <div class="card">
+                <div class="entry-head">
+                    <h3 class="entry-title">Software Engineer <span class="tag-new">Incoming</span></h3>
+                    <span class="entry-date">After graduation, 2027</span>
+                </div>
+                <div class="entry-org">IBM &middot; Full-time</div>
+                <p class="entry-desc">Joining IBM full-time in a software engineering role after completing my B.Tech. at IIT Roorkee.</p>
+            </div>
+
+            <div class="card">
+                <div class="entry-head">
+                    <h3 class="entry-title">Engineering Intern</h3>
+                    <span class="entry-date">May 2026 &ndash; Jul 2026</span>
+                </div>
+                <div class="entry-org">ThoughtSpot India Private Limited</div>
+                <div class="tech-stack">React | TypeScript | Go | ZooKeeper | C++ | GraphQL</div>
+                <ul class="custom-list">
+                    <li>Rebuilt the admin settings UI in <span class="highlight">React/TypeScript</span> with live inline editing, eliminating manual page refreshes.</li>
+                    <li>Replaced 4 fixed indexing intervals with a <span class="highlight">flexible scheduler</span> supporting hourly, daily, weekly, monthly and one-time schedules.</li>
+                    <li>Built the scheduler end to end across <span class="highlight">React, Go, ZooKeeper and the C++ indexing engine</span>, handling validation, timezone-to-UTC conversion and config propagation to indexing services.</li>
+                    <li>Added <span class="highlight">bulk publish/unpublish</span> to the Answers, Liveboards and Data Workspace list pages using <span class="highlight">GraphQL</span>, letting administrators manage published content across organizations efficiently.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <h2 class="section-title"><i class="fa-solid fa-rocket"></i> Projects</h2>
+
+            <div class="card">
+                <div class="entry-head">
+                    <h3 class="entry-title">Unified Campus Intelligence Dashboard with AI Assistant</h3>
+                    <span class="entry-date">May 2026 &ndash; Jun 2026</span>
+                </div>
+                <div class="entry-org">MaRS, IIT Roorkee</div>
+                <div class="tech-stack">TypeScript | Next.js | React | Model Context Protocol | Gemini | Node.js</div>
+                <ul class="custom-list">
+                    <li>Built an AI-assisted campus dashboard over <span class="highlight">4 independent MCP servers</span> for library, cafeteria, events and academics.</li>
+                    <li>Exposed <span class="highlight">18 tools</span> over Streamable HTTP without a central database, giving direct access to campus services.</li>
+                    <li>Implemented <span class="highlight">Gemini tool calling</span> with MCP tool discovery via <code>tools/list</code> and parallel server calls for cross-domain queries.</li>
+                    <li>Built the React frontend with <span class="highlight">agent-progress streaming</span> and a live tool trace showing the responding server.</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://github.com/Kuldeep-IITR/campus-intelligence-dashboard" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>Source code</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="entry-head">
+                    <h3 class="entry-title">Repository Structure Analysis &amp; Visualisation System</h3>
+                    <span class="entry-date">Feb 2026 &ndash; Mar 2026</span>
+                </div>
+                <div class="entry-org">Self Project</div>
+                <div class="tech-stack">Python | FastAPI | React | React Flow | dagre | Gemini</div>
+                <ul class="custom-list">
+                    <li>Built a full-stack tool that maps any <span class="highlight">local or GitHub repository</span> into an interactive dependency graph.</li>
+                    <li>Detected circular imports using <span class="highlight">Kosaraju's SCC algorithm</span>, with per-file complexity and LOC metrics.</li>
+                    <li>Designed a custom two-level dagre layout that keeps <span class="highlight">1,500-file repositories</span> readable, with folder zoom.</li>
+                    <li>Integrated <span class="highlight">Gemini</span> for AI file summaries, with caching so unchanged files are never sent twice.</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://github.com/Kuldeep-IITR/repo-visualizer" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>Source code</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="entry-head">
+                    <h3 class="entry-title">Smart PDF Reader &amp; Annotation Platform</h3>
+                    <span class="entry-date">Apr 2026</span>
+                </div>
+                <div class="entry-org">Self Project</div>
+                <div class="tech-stack">JavaScript | PDF.js | IndexedDB | pdf-lib | REST APIs</div>
+                <ul class="custom-list">
+                    <li>Built a browser-based PDF reader with continuous scroll and dark mode support.</li>
+                    <li>Used <span class="highlight">IndexedDB</span> to persist the library and reading sessions offline, and integrated REST APIs for instant on-page dictionary definitions.</li>
+                    <li>Used <span class="highlight">pdf-lib</span> to write highlights into the PDF itself, so exported files keep them permanently.</li>
+                </ul>
+                <div class="project-links">
+                    <a href="https://kuldeep-iitr.github.io/Book-reading-platform/" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>Live demo</a>
+                    <a href="https://github.com/Kuldeep-IITR/Book-reading-platform" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i>Source code</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="entry-head">
+                    <h3 class="entry-title">Chitrak &ndash; A Quadruped Robot</h3>
+                    <span class="entry-date">Feb 2026 &ndash; Present</span>
+                </div>
+                <div class="entry-org">MaRS, IIT Roorkee</div>
+                <div class="tech-stack">CAD | 3D Printing | Locomotion Control</div>
+                <ul class="custom-list">
+                    <li>Designed and built a 3D-printed quadruped robot using custom CAD models and mechanical assembly.</li>
+                    <li>Developed control algorithms for coordinated leg movement and basic quadruped locomotion.</li>
+                    <li>Implemented and tested standing and walking on the physical robot; currently extending its gait, stability and motion control.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Achievements -->
+        <section id="achievements">
+            <h2 class="section-title"><i class="fa-solid fa-trophy"></i> Achievements &amp; Leadership</h2>
+            <div class="card">
+                <ul class="custom-list" style="margin-top: 0;">
+                    <li><span class="highlight">Shristi 2025 &amp; 2026:</span> Led team MaRS to 1st place, back to back, at IIT Roorkee's annual technical exhibition.</li>
+                    <li><span class="highlight">Inter-IIT Tech Meet 13.0 (IIT Bombay):</span> Secured 4th place among 23 IITs in the High Prep PS-1 by IdeaForge.</li>
+                    <li><span class="highlight">Competitive Programming:</span> Codeforces Expert with a peak rating of 1614 (handle <a href="https://codeforces.com/profile/Kuldeep8529" target="_blank" rel="noopener">Kuldeep8529</a>); global rank 685 in Codeforces Round 1032.</li>
+                    <li><span class="highlight">JEE Advanced 2023:</span> All India Rank 3032 among about 2,00,000 candidates.</li>
+                    <li><span class="highlight">Technical Lead, MaRS (May 2026 &ndash; Present):</span> Lead daily activities at the Models and Robotics Section, a student group working on robotics, automation and technology projects.</li>
+                    <li><span class="highlight">Mess Secretary, Vivekananda Bhawan (Nov 2025 &ndash; Aug 2026):</span> Organized Bhawan Day for 1,500+ students, faculty and staff, and monthly special dinners for 500+ students, working with mess staff and administration to keep operations smooth.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2 class="section-title"><i class="fa-solid fa-code"></i> Technical Skills</h2>
+            <div class="card plain">
+                <div class="skill-row">
+                    <h4>Languages</h4>
+                    <ul class="skills-list"><li>C / C++</li><li>Go</li><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>GraphQL</li><li>Java</li><li>MATLAB</li></ul>
+                </div>
+                <div class="skill-row">
+                    <h4>Web &amp; Backend</h4>
+                    <ul class="skills-list"><li>React</li><li>Next.js</li><li>Node.js</li><li>FastAPI</li><li>REST APIs</li><li>ZooKeeper</li><li>IndexedDB</li><li>HTML / CSS</li></ul>
+                </div>
+                <div class="skill-row">
+                    <h4>AI &amp; Tools</h4>
+                    <ul class="skills-list"><li>Model Context Protocol</li><li>Gemini API</li><li>Cloudflare Workers</li><li>Git</li></ul>
+                </div>
+                <div class="skill-row">
+                    <h4>Fundamentals</h4>
+                    <ul class="skills-list"><li>Data Structures &amp; Algorithms</li><li>Object-Oriented Programming</li><li>Operating Systems</li></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+            <div class="card">
+                <div class="edu-item">
+                    <div><h4>Indian Institute of Technology, Roorkee</h4><p>B.Tech. Electronics &amp; Communication Engineering &middot; 2023 &ndash; 2027</p></div>
+                    <span class="edu-score">CGPA 8.654</span>
+                </div>
+                <div class="edu-item">
+                    <div><h4>Arorvansh Public School, Sriganganagar</h4><p>Intermediate, Class XII (CBSE) &middot; 2023</p></div>
+                    <span class="edu-score">90.80%</span>
+                </div>
+                <div class="edu-item">
+                    <div><h4>J N Vidyalaya Mahiyanwali, Sriganganagar</h4><p>Matriculate, Class X (CBSE) &middot; 2021</p></div>
+                    <span class="edu-score">88.20%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <h2 class="section-title"><i class="fa-solid fa-envelope"></i> Connect With Me</h2>
+            <div class="card plain contact">
+                <p>I am always open to discussing software engineering, competitive programming or tech collaborations.</p>
+                <div class="social-links">
+                    <a href="https://github.com/Kuldeep-IITR" target="_blank" rel="noopener" class="social-btn"><i class="fa-brands fa-github"></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/kuldeep-verma-909270288/" target="_blank" rel="noopener" class="social-btn"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+                    <a href="mailto:kuldeep1@ece.iitr.ac.in" class="social-btn"><i class="fa-solid fa-paper-plane"></i> Email Me</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        &copy; 2026 Kuldeep
+    </footer>
+
+</body>
+</html>
