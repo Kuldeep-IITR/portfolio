@@ -1,6 +1,6 @@
 # My Personal Portfolio
 
-Find my website at **[kuldeep-iitr.github.io](https://kuldeep-iitr.github.io)**
+Find my website at **[kuldeep-iitr.github.io](https://kuldeep-iitr.github.io/portfolio/)** 
 
 ## Contact Me
 
