@@ -4,7 +4,7 @@ Find my website at https://kuldeepvermaiitr.github.io/portfolio/
 
 ## Contact Me
 
-* **Email:** [kuldeep1@ece.iitr.ac.in](mailto:kuldeep1@ece.iitr.ac.in)
-* **LinkedIn:** https://www.linkedin.com/in/kuldeep-iitr/
-* **GitHub:** https://github.com/Kuldeep-IITR
+* **Email:** [kuldeepvermaiitr@gmail.com](mailto:kuldeepvermaiitr@gmail.com)
+* **LinkedIn:** https://www.linkedin.com/in/kuldeepvermaiitr/
+* **GitHub:** https://github.com/Kuldeepvermaiitr
 * **Codeforces:** https://codeforces.com/profile/Kuldeep8529
